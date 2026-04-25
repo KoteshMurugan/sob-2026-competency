@@ -1,0 +1,11 @@
+[package]
+name = "sob-2026-competency"
+version = "0.1.0"
+edition = "2021"
+description = "Summer of Bitcoin 2026 — Smite competency test, Test 3 (Rust + bitcoin crate)"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+bitcoin = "0.32"
