@@ -8,13 +8,22 @@ This repository contains my answers to the Smite competency test for SoB 2026.
 
 ## Test 1 — Smite Quick Start coverage report
 
-I followed the official Smite Quick Start to fuzz one target and scenario with AFL++ Nyx mode (`lnd` × `encrypted_bytes`) on a GCP `n2-standard-4` VM with nested KVM enabled, then generated an LLVM source-based coverage report from the resulting AFL++ corpus using `scripts/coverage-report.sh`.
+I followed the official Smite Quick Start to fuzz one target and scenario with AFL++ Nyx mode (`cln` × `dual_funding`) on a GCP `n2-standard-4` VM (4 vCPUs, 16 GB RAM, nested KVM), then generated an LLVM source-based coverage report from the resulting AFL++ corpus using `scripts/coverage-report.sh`.
 
-**Campaign summary:** ~12h run time, 34 cycles completed, 726 corpus inputs, 25,216 edges discovered, 0 crashes, 0 hangs, 95.75% stability.
+**Hosted coverage report (LLVM source-based, multi-file):** <https://koteshmurugan.github.io/Coverage_Report_LND_EncryptedBytes/>
 
-**Hosted coverage report (Go source coverage, single-page HTML):** <https://koteshmurugan.github.io/sob-2026-competency/coverage.html>
+**Campaign summary:**
 
-The raw HTML file is also in this repo at [`coverage.html`](./coverage.html).
+| Metric | Value |
+| --- | --- |
+| Target / scenario | `cln` × `dual_funding` |
+| Fuzzer | AFL++ 4.41a, Nyx mode |
+| Function coverage | 36.17% (3009 / 8320) |
+| Line coverage | 24.51% (33896 / 138286) |
+| Region coverage | 25.47% (35061 / 137664) |
+| Branch coverage | 17.52% (9186 / 52446) |
+
+The report is hosted in its own dedicated repo ([Coverage_Report_LND_EncryptedBytes](https://github.com/KoteshMurugan/Coverage_Report_LND_EncryptedBytes)) so the multi-file LLVM HTML stays out of this code repo.
 
 ## Test 2 — BOLT 2 interactive transaction state machine
 
