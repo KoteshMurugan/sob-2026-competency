@@ -10,7 +10,11 @@ This repository contains my answers to the Smite competency test for SoB 2026.
 
 I followed the official Smite Quick Start to fuzz one target and scenario with AFL++ Nyx mode (`lnd` × `encrypted_bytes`) on a GCP `n2-standard-4` VM with nested KVM enabled, then generated an LLVM source-based coverage report from the resulting AFL++ corpus using `scripts/coverage-report.sh`.
 
-The hosted coverage report and a short campaign summary (run time, corpus size, edges discovered, stability) are linked in my proposal document.
+**Campaign summary:** ~12h run time, 34 cycles completed, 726 corpus inputs, 25,216 edges discovered, 0 crashes, 0 hangs, 95.75% stability.
+
+**Hosted coverage report (Go source coverage, single-page HTML):** <https://koteshmurugan.github.io/sob-2026-competency/coverage.html>
+
+The raw HTML file is also in this repo at [`coverage.html`](./coverage.html).
 
 ## Test 2 — BOLT 2 interactive transaction state machine
 
